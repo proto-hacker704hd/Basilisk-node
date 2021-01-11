@@ -27,8 +27,8 @@
   },
   "parachains": [
     {
-      "bin": "../../cumulus/target/release/rococo-collator",
-      "id": "100",
+      "bin": "../target/release/hack-hydra-dx",
+      "id": "200",
       "wsPort": 9977,
       "port": 31100,
       "balance": "1000000000000000000000",
