@@ -24,16 +24,17 @@
 // Executed Command:
 // ./target/release/basilisk
 // benchmark
-// --chain=benchmarks
-// --steps=50
+// --chain=dev
+// --steps=5
 // --repeat=20
-// --pallet=pallet_nft
-// --extrinsic=*
 // --execution=wasm
 // --wasm-execution=compiled
 // --heap-pages=4096
 // --output=pallets/nft/src/weights.rs
 // --template=.maintain/pallet-weight-template-no-back.hbs
+// --pallet=pallet_nft
+// --output=nft.rs
+// --extrinsic=*
 
 #![allow(unused_parens)]
 #![allow(unused_imports)]
