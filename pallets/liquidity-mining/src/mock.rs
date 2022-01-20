@@ -14,7 +14,10 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-//
+
+#![cfg(test)]
+use super::*;
+
 use crate as liq_mining;
 use crate::Config;
 use frame_support::{
@@ -25,6 +28,7 @@ use frame_support::{
 use frame_system as system;
 use hydradx_traits::AMM;
 use orml_traits::parameter_type_with_key;
+use primitives::nft::{ClassType, NftPermissions};
 use primitives::ReserveIdentifier;
 use primitives::{asset::AssetPair, Amount, AssetId, Balance};
 use sp_core::H256;
@@ -33,7 +37,6 @@ use sp_runtime::{
 	traits::{BlakeTwo256, BlockNumberProvider, IdentityLookup},
 };
 use std::{cell::RefCell, collections::HashMap};
-use primitives::nft::{ClassType, NftPermissions};
 
 pub type AccountId = u128;
 pub type PoolId = crate::PoolId;
@@ -86,6 +89,7 @@ pub const ACA_FARM: PoolId = 4;
 
 type UncheckedExtrinsic = frame_system::mocking::MockUncheckedExtrinsic<Test>;
 type Block = frame_system::mocking::MockBlock<Test>;
+
 frame_support::construct_runtime!(
 	pub enum Test where
 	Block = Block,
@@ -261,7 +265,7 @@ impl pallet_nft::Config for Test {
 	type NftClassId = u32;
 	type NftInstanceId = u32;
 	type ProtocolOrigin = frame_system::EnsureRoot<AccountId>;
-    type ClassType = ClassType;
+	type ClassType = ClassType;
 	type Permissions = NftPermissions;
 }
 
