@@ -150,14 +150,14 @@
 	],
 	"hrmpChannels": [
 		{
-			"sender": 2084,
+			"sender": 2090,
 			"recipient": 2000,
 			"maxCapacity": 8,
 			"maxMessageSize": 1024
 		},
 		{
 			"sender": 2000,
-			"recipient": 2084,
+			"recipient": 2090,
 			"maxCapacity": 8,
 			"maxMessageSize": 1024
 		}
