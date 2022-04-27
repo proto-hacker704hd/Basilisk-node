@@ -49,55 +49,43 @@ use sp_std::marker::PhantomData;
 pub trait WeightInfo {
 	fn set_price() -> Weight;
 	fn buy() -> Weight;
-	fn list() -> Weight;
-	fn unlist() -> Weight;
 	fn make_offer() -> Weight;
 	fn withdraw_offer() -> Weight;
 	fn accept_offer() -> Weight;
-	fn mint_for_marketplace() -> Weight;
+	fn add_royalty() -> Weight;
 }
 
 pub struct BasiliskWeight<T>(PhantomData<T>);
 
 impl<T: frame_system::Config> WeightInfo for BasiliskWeight<T> {
 	fn buy() -> Weight {
-		(186_401_000 as Weight)
-			.saturating_add(T::DbWeight::get().reads(6 as Weight))
+		(54_000_000 as Weight)
+			.saturating_add(T::DbWeight::get().reads(7 as Weight))
 			.saturating_add(T::DbWeight::get().writes(6 as Weight))
 	}
 	fn set_price() -> Weight {
-		(32_303_000 as Weight)
+		(15_000_000 as Weight)
 			.saturating_add(T::DbWeight::get().reads(2 as Weight))
 			.saturating_add(T::DbWeight::get().writes(1 as Weight))
 	}
-	fn list() -> Weight {
-		(68_020_000 as Weight)
-			.saturating_add(T::DbWeight::get().reads(5 as Weight))
-			.saturating_add(T::DbWeight::get().writes(2 as Weight))
-	}
-	fn unlist() -> Weight {
-		(63_566_000 as Weight)
-			.saturating_add(T::DbWeight::get().reads(3 as Weight))
-			.saturating_add(T::DbWeight::get().writes(2 as Weight))
-	}
 	fn make_offer() -> Weight {
-		(71_499_000 as Weight)
-			.saturating_add(T::DbWeight::get().reads(4 as Weight))
-			.saturating_add(T::DbWeight::get().writes(4 as Weight))
+		(25_000_000 as Weight)
+			.saturating_add(T::DbWeight::get().reads(3 as Weight))
+			.saturating_add(T::DbWeight::get().writes(3 as Weight))
 	}
 	fn withdraw_offer() -> Weight {
-		(61_449_000 as Weight)
+		(29_000_000 as Weight)
 			.saturating_add(T::DbWeight::get().reads(4 as Weight))
 			.saturating_add(T::DbWeight::get().writes(3 as Weight))
 	}
 	fn accept_offer() -> Weight {
-		(228_091_000 as Weight)
-			.saturating_add(T::DbWeight::get().reads(8 as Weight))
+		(73_000_000 as Weight)
+			.saturating_add(T::DbWeight::get().reads(9 as Weight))
 			.saturating_add(T::DbWeight::get().writes(8 as Weight))
 	}
-	fn mint_for_marketplace() -> Weight {
-		(228_091_000 as Weight)
-			.saturating_add(T::DbWeight::get().reads(8 as Weight))
-			.saturating_add(T::DbWeight::get().writes(8 as Weight))
+	fn add_royalty() -> Weight {
+		(27_000_000 as Weight)
+			.saturating_add(T::DbWeight::get().reads(4 as Weight))
+			.saturating_add(T::DbWeight::get().writes(3 as Weight))
 	}
 }
